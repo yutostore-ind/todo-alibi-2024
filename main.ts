@@ -8,6 +8,9 @@ const MAX_ENTRY_CHARS = 200;
 if (ENTRY.length < 1 || ENTRY.length > MAX_ENTRY_CHARS) {
   throw new Error(`entry must be 1-${MAX_ENTRY_CHARS} characters, got ${ENTRY.length}`);
 }
+if (ENTRY.trim().length === 0 || /[\r\n]/.test(ENTRY)) {
+  throw new Error("entry must be a single non-blank line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
